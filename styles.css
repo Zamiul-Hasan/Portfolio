@@ -941,6 +941,162 @@ a {
 }
 
 /* ==========================================================================
+   Experience, Education & Achievements Sections
+   ========================================================================== */
+.empty-state-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  background: var(--bg-light);
+  border: 1.5px dashed #cbd5e1;
+  border-radius: var(--radius-md);
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-state-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.empty-state-title {
+  margin: 0 0 6px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.empty-state-text {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+.education-grid,
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.edu-card,
+.achievement-card {
+  background: var(--bg-light);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.edu-card:hover,
+.achievement-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: #bbf7d0;
+}
+
+.edu-card-current {
+  border-color: #86efac;
+  background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
+}
+
+.edu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.edu-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--bg-muted);
+  color: var(--text-main);
+  border: 1px solid var(--border-light);
+}
+
+.edu-badge-active {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  border-color: #bbf7d0;
+}
+
+.edu-meta {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.edu-gpa {
+  color: var(--accent-soft-text);
+}
+
+.edu-institution {
+  margin: 0 0 6px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.edu-degree {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.edu-location {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.achievement-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+  margin-bottom: 14px;
+}
+
+.achievement-title {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.achievement-desc {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.inline-link {
+  color: var(--accent-hover);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
    Contact Section
    ========================================================================== */
 .contact-grid {
@@ -1122,6 +1278,8 @@ a {
   }
 
   .skills-grid,
+  .education-grid,
+  .achievements-grid,
   .contact-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -1182,8 +1340,14 @@ a {
   }
 
   .skills-grid,
+  .education-grid,
+  .achievements-grid,
   .contact-grid {
     grid-template-columns: 1fr;
+  }
+
+  .empty-state-card {
+    flex-direction: column;
   }
 
   .skill-card-wide {
