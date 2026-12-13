@@ -133,7 +133,7 @@ a {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 20px;
 }
 
@@ -1290,6 +1290,10 @@ a {
 }
 
 @media (max-width: 720px) {
+  .header-inner {
+    justify-content: flex-end;
+  }
+
   .nav-toggle {
     display: inline-flex;
   }
