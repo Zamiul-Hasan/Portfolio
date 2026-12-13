@@ -56,38 +56,23 @@
     updateProgress();
   }
 
-  // Typing role animation in Hero
+  // Uncover role animation in Hero
   if (typingRole && !prefersReducedMotion) {
     const roles = ["Flutter Developer", "Mobile App Developer", "Backend & API Builder"];
     let roleIdx = 0;
-    let charIdx = roles[0].length;
-    let isDeleting = true;
 
-    const tick = () => {
-      const current = roles[roleIdx];
-      if (isDeleting) {
-        charIdx--;
-        typingRole.textContent = current.slice(0, charIdx);
-        if (charIdx === 0) {
-          isDeleting = false;
-          roleIdx = (roleIdx + 1) % roles.length;
-          window.setTimeout(tick, 350);
-          return;
-        }
-        window.setTimeout(tick, 45);
-      } else {
-        charIdx++;
-        typingRole.textContent = current.slice(0, charIdx);
-        if (charIdx === current.length) {
-          isDeleting = true;
-          window.setTimeout(tick, 2000);
-          return;
-        }
-        window.setTimeout(tick, 75);
-      }
+    const cycleRole = () => {
+      typingRole.classList.remove("is-uncovered");
+      window.setTimeout(() => {
+        roleIdx = (roleIdx + 1) % roles.length;
+        typingRole.textContent = roles[roleIdx];
+        // Force reflow so the uncover transition restarts cleanly
+        void typingRole.offsetWidth;
+        typingRole.classList.add("is-uncovered");
+      }, 480);
     };
 
-    window.setTimeout(tick, 2200);
+    window.setInterval(cycleRole, 2900);
   }
 
   // Scroll-reveal animations

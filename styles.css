@@ -412,13 +412,27 @@ a {
   color: #cbd5e1;
 }
 
-.typing-cursor {
+.role-uncover-wrap {
   display: inline-block;
-  width: 2px;
-  height: 1.15em;
-  background: var(--accent);
-  margin-left: 4px;
-  animation: blinkCursor 0.9s steps(2, start) infinite;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.role-dynamic {
+  display: inline-block;
+  clip-path: inset(0 100% 0 0);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition:
+    clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease,
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.role-dynamic.is-uncovered {
+  clip-path: inset(0 0% 0 0);
+  opacity: 1;
+  transform: translateX(0);
 }
 
 .hero-lead {
@@ -1016,10 +1030,15 @@ a {
   color: var(--text-secondary);
 }
 
-.education-grid,
-.achievements-grid {
+.education-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 20px;
 }
 
@@ -1139,7 +1158,7 @@ a {
    ========================================================================== */
 .contact-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 20px;
 }
 
