@@ -465,30 +465,36 @@ a {
   background: rgba(148, 163, 184, 0.24);
 }
 
-/* Right Side Portrait Stage */
+/* Right Side Borderless Portrait Stage */
 .hero-visual {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: flex-end;
 }
 
 .portrait-stage {
   position: relative;
-  width: 340px;
+  width: 380px;
   max-width: 100%;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 4 / 4.4;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
 }
 
-.portrait-ring {
+.portrait-aura {
   position: absolute;
-  inset: -6px;
-  border-radius: 34px;
-  background: conic-gradient(from 0deg, #22c55e, #38bdf8, #818cf8, #22c55e);
-  animation: spinSlow 12s linear infinite;
-  opacity: 0.85;
+  inset: 10% 8% 8% 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(34, 197, 94, 0.28) 0%,
+    rgba(56, 189, 248, 0.16) 45%,
+    rgba(7, 16, 34, 0) 75%
+  );
+  filter: blur(28px);
+  pointer-events: none;
+  animation: orbFloat 8s ease-in-out infinite alternate;
 }
 
 .portrait-frame {
@@ -496,14 +502,13 @@ a {
   z-index: 1;
   width: 100%;
   height: 100%;
-  border-radius: 28px;
-  overflow: hidden;
-  background: linear-gradient(145deg, #102142, #091429);
-  border: 4px solid #071022;
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .portrait-img {
@@ -511,6 +516,18 @@ a {
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  -webkit-mask-image: radial-gradient(
+    ellipse 66% 74% at 50% 45%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.65) 75%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 66% 74% at 50% 45%,
+    #000000 54%,
+    rgba(0, 0, 0, 0.65) 75%,
+    transparent 100%
+  );
 }
 
 .portrait-fallback {
